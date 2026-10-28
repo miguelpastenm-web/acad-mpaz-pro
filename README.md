@@ -17,7 +17,7 @@ Aplicación móvil Android desarrollada en **Kotlin y Jetpack Compose** para el 
 
 ## Planificación y Gestión del Proyecto
 
-El proyecto se desarrolla mediante una metodología de trabajo colaborativo, utilizando herramientas de planificación y control de versiones.
+El proyecto se desarrolla mediante una metodología de trabajo colaborativo, utilizando herramientas de planificación y control de versiones 
 
 - **Repositorio GitHub:** [MPAZ PRO 2 App](https://github.com/miguelpastenm-web/MPAZ-PRO-2-App)
 - **Estrategia de Versionamiento:** Flujo de trabajo mediante ramas independientes, commits descriptivos e integración de cambios.
@@ -284,13 +284,17 @@ cl.duoc.mpazpro
 │
 ├── data
 │   ├── local
-│   │   ├── dao
-│   │   ├── entities
-│   │   ├── AppDatabase.kt
-│   │   ├── DatabaseMigrations.kt
-│   │   ├── DatosInicialesCallback.kt
-│   │   ├── ConfiguracionEvaluacion.kt
-│   │   └── ReportStorageManager.kt
+│   │   ├── database
+│   │   │   ├── dao/
+│   │   │   ├── entities/
+│   │   │   ├── AppDatabase.kt
+│   │   │   ├── DatabaseMigrations.kt
+│   │   │   └── DatosInicialesCallback.kt
+│   │   ├── preferences
+│   │   │   ├── ConfiguracionEvaluacion.kt
+│   │   │   └── PerfilEstudianteManager.kt
+│   │   └── storage
+│   │       └── ReportStorageManager.kt
 │   │
 │   └── repository
 │       └── AppRepository.kt
@@ -298,6 +302,8 @@ cl.duoc.mpazpro
 ├── ui
 │   ├── components
 │   ├── navigation
+│   │   ├── AppNavigation.kt
+│   │   └── AppScreens.kt
 │   ├── screens
 │   │   ├── admin
 │   │   ├── student
@@ -305,10 +311,13 @@ cl.duoc.mpazpro
 │   └── theme
 │
 ├── viewmodel
+│   ├── ExportReportViewModel.kt
+│   ├── ProfileViewModel.kt
 │   ├── StudentActivityViewModel.kt
 │   ├── StudentActivityViewModelFactory.kt
-│   ├── TeacherFormViewModel.kt
-│   └── TeacherFormUiState.kt
+│   ├── StudentHomeViewModel.kt
+│   ├── TeacherFormUiState.kt
+│   └── TeacherFormViewModel.kt
 │
 └── MainActivity.kt
 ```
