@@ -1,6 +1,6 @@
 # MPAZ PRO 2.0 · Backend
 
-Backend de la app Android **MPAZ PRO 2.0**, ubicado en la carpeta `backend/` del repositorio [MPAZ-PRO-2-App](../README.md).
+Backend de la app Android **MPAZ PRO 2.0**, ubicado en la carpeta `backend/` del repositorio [acad-mpaz-pro](../README.md).
 
 **Integrantes** · Miguel Pasten Medina y Fabián Aguilar
 
@@ -129,8 +129,8 @@ Instala un JDK 17 y Git. Cada módulo incluye su Maven Wrapper (`mvnw`), que des
 Clona el repositorio:
 
 ```bash
-git clone https://github.com/miguelpastenm-web/MPAZ-PRO-2-App.git
-cd MPAZ-PRO-2-App/backend
+git clone https://github.com/miguelpastenm-web/acad-mpaz-pro.git
+cd acad-mpaz-pro/backend
 ```
 
 ### Variables de entorno

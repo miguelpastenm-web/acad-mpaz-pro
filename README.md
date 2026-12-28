@@ -3,7 +3,7 @@
 Aplicación Android en **Kotlin y Jetpack Compose** para la Escuela Escritora Marcela Paz (San Bernardo). Apoya las actividades didácticas y el seguimiento de resultados por Objetivo de Aprendizaje (OA) en Segundo Básico. La app se conecta a tres microservicios Spring Boot que guardan sus datos en MySQL (Docker).
 
 - **Origen:** proyecto universitario en equipo
-- **Versión:** 2.0.3 (`versionCode` 5)
+- **Versión:** 2.0.4 (`versionCode` 6)
 - **Plataforma:** Android 8.0 (API 26) o superior
 
 ---
@@ -21,7 +21,7 @@ Aplicación Android en **Kotlin y Jetpack Compose** para la Escuela Escritora Ma
 9. [Ejecución desde cero](#ejecución-desde-cero)
 10. [Usuarios de prueba](#usuarios-de-prueba)
 11. [Pruebas y cobertura](#pruebas-y-cobertura)
-12. [APK firmado y almacén de claves](#apk-firmado-y-almacén-de-claves)
+12. [Firma del APK](#firma-del-apk)
 13. [Identidad visual](#identidad-visual)
 14. [Capturas](#capturas)
 15. [Estructura del repositorio](#estructura-del-repositorio)
@@ -219,8 +219,8 @@ La lista completa de endpoints, con métodos, códigos de respuesta, reglas y ej
 ### 1. Clonar
 
 ```bash
-git clone https://github.com/miguelpastenm-web/acad-MPAZ-PRO-2-App.git
-cd acad-MPAZ-PRO-2-App
+git clone https://github.com/miguelpastenm-web/acad-mpaz-pro.git
+cd acad-mpaz-pro
 ```
 
 ### 2. Levantar las bases MySQL
@@ -284,10 +284,10 @@ bash docs/seed-objetivos.sh
   ./gradlew installDebug
   ```
 
-  También puedes instalar el APK firmado:
+  También puedes generar e instalar un APK firmado con tu propia clave (ver [Firma del APK](#firma-del-apk)):
 
   ```bash
-  adb install release/mpaz-pro-release.apk
+  adb install app/build/outputs/apk/release/app-release.apk
   ```
 
   El APK de depuración y el firmado tienen firmas distintas. Para cambiar de uno a otro, desinstala primero la app:
@@ -374,24 +374,29 @@ Evidencias en `docs/capturas/`:
   - [`viewmodel.teacher`](docs/capturas/jacoco-viewmodel-teacher.jpg)
   - [`viewmodel.student`](docs/capturas/jacoco-viewmodel-student.jpg)
 
-## APK firmado y almacén de claves
+## Firma del APK
 
-- **APK release firmado:** [`release/mpaz-pro-release.apk`](release/mpaz-pro-release.apk), versión 2.0.3.
-- **Almacén de claves:** `android-app/keystore/mpaz-release.jks`, alias `mpaz`. `signingConfigs` en `android-app/app/build.gradle.kts` lo usa en la variante `release`.
-- **Certificado:** SHA-256 `f04a4d29898edc6623cd364eeb68a025fa1730839aa6699c783545fbc2e24dfa`, firma con APK Signature Scheme v2.
-- Verificación: [apksigner](docs/capturas/apk-firmado-apksigner.txt) y [keytool](docs/capturas/keystore-jks-keytool.txt).
+Ni el almacén de claves ni el APK se guardan en el repositorio. `android-app/app/build.gradle.kts` lee la firma desde `android-app/keystore.properties`, que está en `.gitignore`. Sin ese archivo el proyecto compila igual, pero el APK `release` queda sin firmar.
 
-El almacén y sus claves se versionan porque la entrega académica lo exige. En un proyecto real se mantienen fuera del repositorio.
+Para firmar con una clave propia, crea el almacén fuera del repositorio (`keytool` pide la contraseña):
 
-Para generar el APK otra vez y comprobar su firma (`apksigner` está en Android SDK Build-Tools):
+```bash
+mkdir -p ~/.android/mpaz
+keytool -genkeypair -keystore ~/.android/mpaz/mpaz-release.jks -alias mpaz -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Copia el ejemplo y completa los valores, con la ruta absoluta del almacén en `storeFile`:
+
+```bash
+cp android-app/keystore.properties.example android-app/keystore.properties
+```
+
+Genera el APK y comprueba su firma (`apksigner` está en Android SDK Build-Tools):
 
 ```bash
 cd android-app
 ./gradlew assembleRelease
-cp app/build/outputs/apk/release/app-release.apk ../release/mpaz-pro-release.apk
-cd ..
-apksigner verify --verbose --print-certs release/mpaz-pro-release.apk
-keytool -list -v -keystore android-app/keystore/mpaz-release.jks
+apksigner verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
 ```
 
 ## Identidad visual
@@ -442,9 +447,9 @@ Las capturas son del emulador Pixel 8, con los tres servicios sobre MySQL en Doc
 ## Estructura del repositorio
 
 ```text
-acad-MPAZ-PRO-2-App/
+acad-mpaz-pro/
 ├── android-app/                 Proyecto Android (abrir esta carpeta en Android Studio)
-│   ├── keystore/                Almacén de claves mpaz-release.jks
+│   ├── keystore.properties.example  Plantilla para la firma
 │   ├── gradle/libs.versions.toml Versiones de las dependencias
 │   └── app/src/
 │       ├── main/java/cl/duoc/mpazpro/
@@ -458,8 +463,7 @@ acad-MPAZ-PRO-2-App/
 │       ├── test/                Pruebas unitarias JVM
 │       └── androidTest/         Pruebas instrumentadas
 ├── backend/                     ms-resultados, ms-contenidos, ms-usuarios y docker-compose.yml
-├── docs/                        Capturas, evidencias y seed-objetivos.sh
-└── release/                     APK release firmado
+└── docs/                        Capturas, evidencias y seed-objetivos.sh
 ```
 
 **Tecnologías.** La app usa Kotlin 2.2, Jetpack Compose y Material 3, Navigation Compose, ViewModel y StateFlow, y corrutinas. Para datos usa Room con KSP, DataStore, SharedPreferences, y Retrofit 2.11 con Gson. Se compila con API 35 (mínimo 26), JDK 17, Gradle 8.13 y AGP 8.13.1. El backend usa Spring Boot 3.3.5, Spring Data JPA, Bean Validation, MySQL 8.4 y H2, y BCrypt.

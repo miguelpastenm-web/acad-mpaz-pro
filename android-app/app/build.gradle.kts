@@ -1,8 +1,15 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.android)
+}
+
+val firma = Properties().apply {
+    val archivo = rootProject.file("keystore.properties")
+    if (archivo.exists()) archivo.inputStream().use { load(it) }
 }
 
 android {
@@ -13,19 +20,22 @@ android {
         applicationId = "cl.duoc.mpazpro"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "2.0.3"
+        versionCode = 6
+        versionName = "2.0.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    // Firma digital del APK release (keystore incluido en el repositorio por requisito del proyecto)
+    // Firma del APK release: se lee de android-app/keystore.properties, que no se versiona.
+    // Sin ese archivo el proyecto compila igual y el APK release queda sin firmar.
     signingConfigs {
-        create("release") {
-            storeFile = rootProject.file("keystore/mpaz-release.jks")
-            storePassword = "clave_local"
-            keyAlias = "mpaz"
-            keyPassword = "clave_local"
+        if (firma.isNotEmpty()) {
+            create("release") {
+                storeFile = file(firma.getProperty("storeFile"))
+                storePassword = firma.getProperty("storePassword")
+                keyAlias = firma.getProperty("keyAlias")
+                keyPassword = firma.getProperty("keyPassword")
+            }
         }
     }
 
@@ -34,7 +44,7 @@ android {
             enableUnitTestCoverage = true
         }
         release {
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

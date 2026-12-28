@@ -27,3 +27,11 @@ local.properties
 captures/
 .externalNativeBuild/
 .cxx/
+
+# Firma de Android y binarios
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.apk
+*.aab
