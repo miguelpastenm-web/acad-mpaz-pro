@@ -90,7 +90,9 @@ Por último, abre `android-app/` en Android Studio y presiona **Run**. El paso a
 
 ## Equipo
 
-Proyecto académico en equipo con Fabián Aguilar, Ingeniería en Informática, Duoc UC.
+Proyecto académico, Ingeniería en Informática, Duoc UC.
+
+Hecho en equipo por **Miguel Pasten y Fabián Aguilar**.
 
 - **Miguel Pasten:** base de la app y navegación, formulario docente, cámara y exportación de reportes, microservicios de resultados, contenidos y usuarios, cuentas, roles y permisos, y MySQL con Docker.
 - **Fabián Aguilar:** guardado local con Room (entidades, consultas y repositorio), registro de resultados, recuperación de la foto de perfil guardada, arreglos en los reportes, diseño azul de las pantallas, conexión de la app con el servicio de contenidos, recurso educativo con Dog CEO, pruebas de Room, contenidos y Dog CEO, y documentación inicial del backend.
