@@ -2,7 +2,7 @@
 
 Aplicación Android en **Kotlin y Jetpack Compose** para la Escuela Escritora Marcela Paz (San Bernardo). Apoya las actividades didácticas y el seguimiento de resultados por Objetivo de Aprendizaje (OA) en Segundo Básico. La app se conecta a tres microservicios Spring Boot que guardan sus datos en MySQL (Docker).
 
-- **Origen:** proyecto universitario en equipo
+- **Origen:** proyecto académico en equipo con Fabián Aguilar, Ingeniería en Informática, Duoc UC
 - **Versión:** 2.0.4 (`versionCode` 6)
 - **Plataforma:** Android 8.0 (API 26) o superior
 
@@ -26,7 +26,7 @@ Aplicación Android en **Kotlin y Jetpack Compose** para la Escuela Escritora Ma
 14. [Capturas](#capturas)
 15. [Estructura del repositorio](#estructura-del-repositorio)
 16. [Limitaciones y mejoras](#limitaciones-y-mejoras)
-17. [Autoría](#autoría)
+17. [Equipo](#equipo)
 
 ---
 
@@ -486,13 +486,9 @@ Mejoras posibles:
 - Más actividades y material.
 - Reportes en PDF.
 
-## Autoría
+## Equipo
 
-- **Autor:** Miguel Pasten Medina.
-- **Aportes anteriores:** Fabián Aguilar participó en etapas previas del proyecto:
-  - Integración de `ms-contenidos` en los flujos docente y estudiante.
-  - Recurso educativo con Dog CEO.
-  - Pruebas de contenidos y Dog CEO.
-  - Documentación inicial del backend.
+- **Miguel Pasten:** base de la app y navegación, formulario docente, cámara y exportación de reportes, microservicios de resultados, contenidos y usuarios, cuentas, roles y permisos, y MySQL con Docker.
+- **Fabián Aguilar:** guardado local con Room (entidades, consultas y repositorio), registro de resultados, recuperación de la foto de perfil guardada, arreglos en los reportes, diseño azul de las pantallas, conexión de la app con el servicio de contenidos, recurso educativo con Dog CEO, pruebas de Room, contenidos y Dog CEO, y documentación inicial del backend.
 
-  Sus commits se conservan en el historial (`git shortlog -sne`).
+Los commits de ambos se conservan en el historial.
